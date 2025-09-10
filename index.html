@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/lucide.min.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <h1>Data Dashboard</h1>
+                <p class="header__subtitle">Comprehensive data management and visualization</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <div class="container">
+                <!-- Controls Section -->
+                <div class="controls">
+                    <!-- Search Bar -->
+                    <div class="search-section">
+                        <div class="search-bar">
+                            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="m21 21-4.35-4.35"></path>
+                            </svg>
+                            <input 
+                                type="text" 
+                                id="search-input" 
+                                placeholder="Search records by name, title, email, description, or tags..."
+                                class="search-input"
+                            >
+                            <button id="clear-search" class="clear-search hidden">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Filter and View Controls -->
+                    <div class="control-row">
+                        <!-- Filter Panel -->
+                        <div class="filter-panel">
+                            <div class="filter-group">
+                                <label for="category-filter" class="filter-label">Category</label>
+                                <select id="category-filter" class="form-control filter-select">
+                                    <option value="">All Categories</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label for="department-filter" class="filter-label">Department</label>
+                                <select id="department-filter" class="form-control filter-select">
+                                    <option value="">All Departments</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label for="status-filter" class="filter-label">Status</label>
+                                <select id="status-filter" class="form-control filter-select">
+                                    <option value="">All Status</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label for="location-filter" class="filter-label">Location</label>
+                                <select id="location-filter" class="form-control filter-select">
+                                    <option value="">All Locations</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label for="priority-filter" class="filter-label">Priority</label>
+                                <select id="priority-filter" class="form-control filter-select">
+                                    <option value="">All Priorities</option>
+                                </select>
+                            </div>
+                            <button id="clear-filters" class="btn btn--outline btn--sm">Clear Filters</button>
+                        </div>
+
+                        <!-- Sort Controls -->
+                        <div class="sort-controls">
+                            <div class="sort-group">
+                                <label for="sort-field" class="filter-label">Sort by</label>
+                                <select id="sort-field" class="form-control">
+                                    <option value="name">Name</option>
+                                    <option value="title">Title</option>
+                                    <option value="category">Category</option>
+                                    <option value="department">Department</option>
+                                    <option value="status">Status</option>
+                                    <option value="location">Location</option>
+                                    <option value="salary">Salary</option>
+                                    <option value="experience">Experience</option>
+                                    <option value="rating">Rating</option>
+                                    <option value="created_date">Created Date</option>
+                                </select>
+                            </div>
+                            <button id="sort-direction" class="btn btn--outline sort-direction-btn">
+                                <svg class="sort-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M3 6h18l-6 6H9l-6-6z"></path>
+                                </svg>
+                                <span class="sort-direction-text">Ascending</span>
+                            </button>
+                        </div>
+
+                        <!-- View Toggle -->
+                        <div class="view-toggle">
+                            <button id="card-view" class="view-btn view-btn--active">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="3" width="7" height="7"></rect>
+                                    <rect x="14" y="3" width="7" height="7"></rect>
+                                    <rect x="14" y="14" width="7" height="7"></rect>
+                                    <rect x="3" y="14" width="7" height="7"></rect>
+                                </svg>
+                                Cards
+                            </button>
+                            <button id="table-view" class="view-btn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h4"></path>
+                                </svg>
+                                Table
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results Info -->
+                <div class="results-info">
+                    <span id="results-count">Loading...</span>
+                </div>
+
+                <!-- Loading Spinner -->
+                <div id="loading-spinner" class="loading-spinner">
+                    <div class="spinner"></div>
+                    <p>Loading data...</p>
+                </div>
+
+                <!-- Error State -->
+                <div id="error-state" class="error-state hidden">
+                    <div class="error-content">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="15" y1="9" x2="9" y2="15"></line>
+                            <line x1="9" y1="9" x2="15" y2="15"></line>
+                        </svg>
+                        <h3>Error Loading Data</h3>
+                        <p>There was a problem loading the data. Please try again.</p>
+                        <button id="retry-btn" class="btn btn--primary">Retry</button>
+                    </div>
+                </div>
+
+                <!-- Data Container -->
+                <div id="data-container" class="data-container">
+                    <!-- Card View -->
+                    <div id="card-view-container" class="card-grid">
+                        <!-- Cards will be rendered here -->
+                    </div>
+
+                    <!-- Table View -->
+                    <div id="table-view-container" class="table-container hidden">
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th class="sortable" data-field="name">Name</th>
+                                        <th class="sortable" data-field="title">Title</th>
+                                        <th class="sortable" data-field="category">Category</th>
+                                        <th class="sortable" data-field="department">Department</th>
+                                        <th class="sortable" data-field="status">Status</th>
+                                        <th class="sortable" data-field="location">Location</th>
+                                        <th class="sortable" data-field="salary">Salary</th>
+                                        <th class="sortable" data-field="experience">Experience</th>
+                                        <th class="sortable" data-field="rating">Rating</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="table-body">
+                                    <!-- Table rows will be rendered here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pagination -->
+                <div id="pagination-container" class="pagination-container">
+                    <div class="pagination-info">
+                        <label for="items-per-page">Items per page:</label>
+                        <select id="items-per-page" class="form-control items-per-page-select">
+                            <option value="10">10</option>
+                            <option value="25" selected>25</option>
+                            <option value="50">50</option>
+                            <option value="100">100</option>
+                        </select>
+                    </div>
+                    
+                    <div class="pagination-controls">
+                        <button id="first-page" class="btn btn--outline btn--sm pagination-btn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="19 20 9 12 19 4"></polygon>
+                                <line x1="5" y1="19" x2="5" y2="5"></line>
+                            </svg>
+                        </button>
+                        <button id="prev-page" class="btn btn--outline btn--sm pagination-btn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="15 18 9 12 15 6"></polyline>
+                            </svg>
+                        </button>
+                        
+                        <div id="page-numbers" class="page-numbers">
+                            <!-- Page numbers will be rendered here -->
+                        </div>
+                        
+                        <button id="next-page" class="btn btn--outline btn--sm pagination-btn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </button>
+                        <button id="last-page" class="btn btn--outline btn--sm pagination-btn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="5 4 15 12 5 20"></polygon>
+                                <line x1="19" y1="5" x2="19" y2="19"></line>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="pagination-status">
+                        <span id="pagination-status-text">Page 1 of 1</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
